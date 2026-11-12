@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11 Notes</title>
+    <!--
+    hamburger checklist
+    css
+    1. large - no hamburger
+    2. small - show hamburger
+    3. large - no x
+    4. small - show x
+    5. large - links side by side
+    6. small - links stacked
+    javascript
+    7. click on hamburger, links should show
+    8. click on x, hide the links
+    -->
+    <style>
+        #hamburger {width: 40px;}
+        .firstrow {display: flex; justify-content: space-between;}
+        @media only screen and (min-width: 900px) {
+            #hamburger, #close {display: none;}
+        }
+        @media only screen and (max-width: 899px) {
+            a {display: block;}
+            #navitems {display: none;}
+        }
+    </style>
+    <script>
+        function rightAnswer () {
+            document.getElementById("right").innerHTML = '<span style="color: green;">False is the correct answer</span>';
+        }
+        function wrongAnswer () {
+            document.getElementById("wrong").innerHTML = '<span style="color: red;">True is the wrong answer</span>';
+        }
+        function change () {
+            document.getElementById("arrow").setAttribute("src", "https://laferger.github.io/ist263/images/arrow_over.PNG");
+        }
+        function changeBack () {
+            document.getElementById("arrow").setAttribute("src", "https://laferger.github.io/ist263/images/arrow.PNG");
+        }
+        function changeColor () {
+            document.getElementById("wholepage").style.backgroundColor = document.getElementById("picker").value;
+        }
+        function showNav () {
+            document.getElementById("navitems").style.display = "block";
+        }
+        function hideNav () {
+            document.getElementById("navitems").style.display = "none";
+        }
+    </script>
+</head>
+<body id="wholepage">
+    <div>
+        <div>
+            <img id="hamburger" src="https://laferger.github.io/ist263/images/hamburger.png" alt="hamburger icon" onclick="showNav();">
+        </div>
+        <div id="close" onclick="hideNav();">X</div>
+    </div>
+
+    <nav id="navitems">
+        <a href="">About</a>
+        <a href="">Skills</a>
+        <a href="">Contact</a>
+    </nav>
+
+    <form>
+        <input onchange="changeColor();" id="picker" type="color">
+    </form>
+
+    <h1>JavaScript Quiz</h1>
+    <p>Java and JavaScript are the same thing.</p>
+    <p id="wrong" onclick="wrongAnswer();">true</p>
+    <p id="right" onclick="rightAnswer();">false</p>
+
+    <img id="arrow" onmouseover="change();" onmouseout="changeBack();" src="https://laferger.github.io/ist263/images/arrow.PNG">
+</body>
+</html>
