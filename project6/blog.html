@@ -7,11 +7,18 @@
 </head>
 <body>
     <nav>
-            <a href="blog.html">Blog</a>
+        <div class="firstrow">
+            <span class="brand">Daisy Chain Apps</span>
+            <button type="button" id="hamburger" aria-label="Open menu" onclick="showNav()">&#9776;</button>
+            <button type="button" id="close" aria-label="Close menu" onclick="hideNav()">&#10005;</button>
+        </div>
+        <div id="navitems" class="nav-links">
+            <a href="blog.html" class="active">Blog</a>
             <span>|</span>
-            <a href="sudokuplus.html" class="active">Sudoku+</a>
+            <a href="sudokuplus.html">Sudoku+</a>
             <span>|</span>
             <a href="index.html">Contact</a>
+        </div>
     </nav>
 
     <h1>Blog</h1>

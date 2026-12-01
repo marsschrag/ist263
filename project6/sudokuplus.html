@@ -4,14 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sudoku+</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        function showNav () {
+            document.getElementById("navitems").style.display = "block";
+            document.getElementById("hamburger").style.display = "none";
+            document.getElementById("close").style.display = "block";
+        }
+        function hideNav () {
+            document.getElementById("navitems").style.display = "none";
+            document.getElementById("hamburger").style.display = "block";
+            document.getElementById("close").style.display = "none";
+        }
+    </script>
 </head>
 <body>
     <nav>
+        <div class="firstrow">
+            <span class="brand">Daisy Chain Apps</span>
+            <button type="button" id="hamburger" aria-label="Open menu" onclick="showNav()">&#9776;</button>
+            <button type="button" id="close" aria-label="Close menu" onclick="hideNav()">&#10005;</button>
+        </div>
+        <div id="navitems" class="nav-links">
             <a href="blog.html">Blog</a>
             <span>|</span>
             <a href="sudokuplus.html" class="active">Sudoku+</a>
             <span>|</span>
             <a href="index.html">Contact</a>
+        </div>
     </nav>
 
     <h1>Sudoku+</h1>
