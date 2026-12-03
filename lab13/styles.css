@@ -1,0 +1,52 @@
+body {background-color: #F8ECC9}
+
+p {color: #6B5344}
+
+a:link {color: #EB9F9F}
+
+a:visited {color: #A65D6A}
+
+h1, h2, h3 {color: #99B898}
+
+nav {background-color: #F1BBBA}
+
+nav a {color: #E84A5F; selector: nav; property: padding; value: 10px;}
+
+nav {margin-bottom: 30px}
+
+a:hover,
+a:focus,
+a:active,
+a.active {background-color: #A79C8E}
+
+.tagline {float: right;}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: #fde396;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px;
+}
+
+.col {flex: 1;}
+
+@media only screen and (max-width: 600px) {
+            a {display: block;
+                margin-bottom: 8px;}
+            span {display: none;}
+        }
+
+.skip {
+     background-color: #ffa500;
+     padding: 8px;
+    border: 2px solid #000000;
+    position: absolute; /*position relative to top left of viewport*/
+    left: -999px;
+    top: 10px;
+}
+.skip:focus{ /*when its tabbed to*/
+    left: 10px;
+}
