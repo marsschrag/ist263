@@ -1,0 +1,114 @@
+/*ALL PAGES*/
+body {background-color: #FFF0FF}
+
+p {
+    color: #4A5242;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+a:link {color: #4D3847}
+
+a:visited {color: #8A6781}
+
+h1, h2, h3 {color: #2B3A4F}
+
+nav {background-color: #DEE9FA}
+
+nav a {color: #808FA6; selector: nav; property: padding; value: 50px;}
+
+nav {
+    margin-bottom: 30px; 
+    min-height: 3rem;
+}
+
+a:hover,
+a:focus,
+a:active,
+a.active {background-color: #CFBCCF}
+
+h1, h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 400;
+    margin: 3rem 0 2.25rem;
+}
+
+/*navigation*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+img {max-width: 100%;}
+nav {display: flex;}
+nav::before {
+    content: "";
+    flex: 1;
+    order: 0;
+}
+.nav-links {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.firstrow {
+    order: 2;
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+#hamburger, #close {
+    display: none;
+    background: none;
+    border: none;
+    line-height: 1;
+    padding: 0.25rem 0.5rem;
+}
+
+@media only screen and (max-width: 799px) {
+    nav {flex-wrap: wrap;}
+    nav::before {display: none;}
+    .firstrow {
+        order: 0;
+        flex-basis: 100%;
+        justify-content: space-between;
+    }
+    #hamburger {display: block;}
+    #navitems {
+        order: 1;
+        flex-basis: 100%;
+        display: none;
+        flex-direction: column;
+    }
+    #navitems span {display: none;}
+    #navitems a {
+        display: block;
+        padding: 0.85rem 0.25rem;
+    }
+    .about {flex-direction: column;}
+    .about img {
+        flex: none; 
+        width: 100%; 
+        height: auto;
+        min-height: 0;
+    }
+    .contact-form {
+        margin-left: 0;
+        max-width: none; 
+    }
+}
+@media only screen and (min-width: 800px) {
+    #hamburger,
+    #close {
+        display: none !important;
+    }
+    #navitems {
+        display: flex !important;
+    }
+}

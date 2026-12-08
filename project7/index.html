@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about {
+            display: flex;
+            gap: 3rem;
+            align-items: stretch;
+            padding: 0 3rem;
+        }
+        .bio, .about img {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        .bio {
+            background-color: #fcdcf9;
+            border-radius: 14px;
+            padding: 3rem 3rem 3rem 3rem;
+        }
+        .bio p{
+            font-size: 1.4rem;
+            margin: 1rem 1rem 1.5rem;
+            text-indent: 1.4rem;
+        }
+        .about img {
+            object-fit: cover;
+            background-color: #fcdcf9;
+            min-height: 320px;
+            border-radius: 14px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin: 0 0 1.75rem 0.5rem;
+        }
+        .contact-item img {width: 50px;}
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-form input[type="text"],
+        .contact-form textarea {
+            width: 100%;
+            border: none;
+            border-radius: 0;
+            padding: 0.5rem 0.75rem;
+            height: 125px;
+            resize: vertical;
+            font: inherit;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 555px;
+            margin: 0.5rem 0 0 8.25rem;
+            padding: 1.5rem;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+    <script>
+        function showNav () {
+            document.getElementById("navitems").style.display = "block";
+            document.getElementById("hamburger").style.display = "none";
+            document.getElementById("close").style.display = "block";
+        }
+        function hideNav () {
+            document.getElementById("navitems").style.display = "none";
+            document.getElementById("hamburger").style.display = "block";
+            document.getElementById("close").style.display = "none";
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="firstrow">
+            <span class="brand">Daisy Chain Apps</span>
+            <button type="button" id="hamburger" aria-label="Open menu" onclick="showNav()">&#9776;</button>
+            <button type="button" id="close" aria-label="Close menu" onclick="hideNav()">&#10005;</button>
+        </div>
+        <div id="navitems" class="nav-links">
+            <a href="blog.html">Blog</a>
+            <span>|</span>
+            <a href="sudokuplus.html">Sudoku+</a>
+            <span>|</span>
+            <a href="index.html" class="active">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <h2>Meet the Developer</h2>
+
+        <section class="about">
+            <div class="bio">
+                <p>Hi! I’m Mars Schrag. I’m 20 years old and currently studying Applied Data Analytics at Syracuse 
+                University. One thing about me is I have been interested in game design since I was 10 years old. I’ve 
+                been part of many coding camps and have coded small computer games in my free time since I learned 
+                how. As I’ve gotten older and taken many college level coding courses, I have vastly improved my 
+                capabilities. I decided to start learning how to create mobile games this past summer and have decided 
+                to put my passion into starting an app studio. </p>
+
+                <p>Feel free to follow along with my progress in my blog, which I will be updating as often as I can. I will be 
+                talking about my ideas, my wins, my setbacks, and everything in between. If you aren’t the reading type, 
+                you can also just jump straight into my apps. Currently, I have created Sudoku+ as my first game, but I 
+                will be adding more soon. Thank you so much for your interest in me, and I hope I am able to brighten 
+                your day with my games! </p>
+            </div>
+
+            <img src="../images/PFP.jpg" alt="Image of Mars" width="400">
+        </section>
+
+        <section class="contact">
+            <h1>Contact</h1>
+
+            <div class="contact-item">
+                <img src="../images/Insta.png" alt="Instagram Logo">
+                <p>Instagram</p>
+            </div>
+
+            <div class="contact-item">
+                <img src="../images/TikTok.jpg" alt="TikTok Logo">
+                <p>TikTok</p>
+            </div>
+
+            <div class="contact-item">
+                <img src="../images/linkedin.png" alt="LinkedIn Logo">
+                <p>LinkedIn</p>
+            </div>
+
+            <div class="contact-item">
+                <img src="../images/Mail.png" alt="Mail Logo">
+                <p>Email Me:</p>
+            </div>
+
+            <form class="contact-form" action="https://formspree.io/f/mbgodvgb" method="post">
+                <label for="title" class="sr-only">Message Title</label>
+                <input type="text" id="title" name="title" placeholder="Message Title">
+
+                <label for="message" class="sr-only">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..."></textarea>
+
+                <div class="form-actions">
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 Daisy Chain Apps</footer>
+</body>
+</html>

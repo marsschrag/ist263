@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku+</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .carousel {
+            --per-view: 3;
+            --gap: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+        .carousel-viewport {
+            flex: 1;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        .carousel-track {
+            display: flex;
+            gap: var(--gap);
+            transition: transform 0.35s ease;
+        }
+        .carousel-track img {
+            flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+            width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+            height: auto;
+            display: block;
+        }
+        .carousel-btn {
+            flex: 0 0 auto;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+        @media (max-width: 700px) {
+            .carousel { --per-view: 1; max-width: 320px; }
+        }
+    </style>
+    <script>
+        function showNav () {
+            document.getElementById("navitems").style.display = "block";
+            document.getElementById("hamburger").style.display = "none";
+            document.getElementById("close").style.display = "block";
+        }
+        function hideNav () {
+            document.getElementById("navitems").style.display = "none";
+            document.getElementById("hamburger").style.display = "block";
+            document.getElementById("close").style.display = "none";
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            var carousel = document.getElementById("carousel");
+            var viewport = document.getElementById("carouselViewport");
+            var track = document.getElementById("carouselTrack");
+            var prev = document.getElementById("carouselPrev");
+            var next = document.getElementById("carouselNext");
+            var slides = track.children;
+            var index = 0;
+        function perView() {
+                return parseInt(getComputedStyle(carousel).getPropertyValue("--per-view"), 10) || 1;
+            }
+        function update() {
+                var maxIndex = Math.max(0, slides.length - perView());
+                index = Math.min(Math.max(index, 0), maxIndex);
+                var step = slides[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+                track.style.transform = "translateX(" + (-index * step) + "px)";
+                prev.disabled = index === 0;
+                next.disabled = index === maxIndex;
+            }
+        function go(delta) {
+                index += delta;
+                update();
+            }
+            prev.addEventListener("click", function () { go(-1); });
+            next.addEventListener("click", function () { go(1); });
+            window.addEventListener("resize", update);
+            window.addEventListener("load", update);
+            var startX = null;
+            viewport.addEventListener("touchstart", function (e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            viewport.addEventListener("touchend", function (e) {
+                if (startX === null) return;
+                var dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+                startX = null;
+            });
+            update();
+        });
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="firstrow">
+            <span class="brand">Daisy Chain Apps</span>
+            <button type="button" id="hamburger" aria-label="Open menu" onclick="showNav()">&#9776;</button>
+            <button type="button" id="close" aria-label="Close menu" onclick="hideNav()">&#10005;</button>
+        </div>
+        <div id="navitems" class="nav-links">
+            <a href="blog.html">Blog</a>
+            <span>|</span>
+            <a href="sudokuplus.html" class="active">Sudoku+</a>
+            <span>|</span>
+            <a href="index.html">Contact</a>
+        </div>
+    </nav>
+
+    <h1>Sudoku+</h1>
+
+    <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Gameplay screenshots">
+        <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous images">&#10094;</button>
+        <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+                <img src="../images/Gameplay_1.png" alt="Gameplay image 1">
+                <img src="../images/Gameplay_2.png" alt="Gameplay image 2">
+                <img src="../images/Gameplay_3.png" alt="Gameplay image 3">
+                <img src="../images/Gameplay_4.png" alt="Gameplay image 4">
+                <img src="../images/Gameplay_5.png" alt="Gameplay image 5">
+            </div>
+        </div>
+        <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next images">&#10095;</button>
+    </div>
+
+    <br>
+
+    <button>Download Now!</button>
+
+    <p> Welcome to Sudoku+, the only Sudoku game on the market that includes Mini Sudoku, Regular Sudoku, Butterfly Sudoku, and Killer Sudoku all in one! The game also features daily puzzles in easy, medium, and hard modes, as well as very relaxing gameplay to calm down and reset your day. </p>
+    
+    <p>This jam-packed Sudoku game has enough puzzles in it to keep you entertained for days on end. But seriously, try your best to get through them all: that’s a challenge! </p>
+    
+    <p>You may be thinking to yourself right now, “I’ve heard of regular Sudoku and Mini makes sense, but what on earth are Killer and Butterfly Sudokus?” </p>
+    
+    <p>Well, Killer Sudoku is a special version where you utilize your math skills as well as your number skills. The game is played the same as normal Sudoku where every box, row, and column have numbers 1-9 in one of each space, except instead of numbers being given to you, you get small indicator numbers showing you how different spaces add up. For example, if two spaces next to each other are 4 and 5, you will get a hint that those spaces add up to 9. This means it could be 1 and 8, 2 and 7, 3 and 6, or 4 and 5. You have to use all these additional hints to solve the puzzle! </p>
+    
+    <p>On the other hand, Butterfly Sudoku could be seen as a more advanced Sudoku. Instead of being 9x9, the grid adds extra spaces on each outside edge, which happens to turn it into a butterfly-like shape. You play the same as regular Sudoku, where every 9 spaces have no repeated numbers, but then you add on an extra 3 to every row and column, which only follow the rules of the immediate numbers in those rows and columns. </p>
+    
+    <p>If any of that doesn’t make sense, which it probably doesn’t, I think the best way to learn these new games is to try them. So go ahead and download Sudoku+ to find out for yourself how awesome these new games are! Don’t worry, the app is totally free, unless you want some extra puzzles once you’ve beaten the game. </p>
+
+    <button>Download Now!</button>
+
+    <br>
+
+    <img src="../images/Sudoku_Logo.png" alt="Sudoku+ Logo" width="100px">
+
+    <footer>&copy; 2026 Daisy Chain Apps</footer>
+
+</body>
+</html>
