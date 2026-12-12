@@ -27,7 +27,7 @@ a:focus,
 a:active,
 a.active {background-color: #CFBCCF}
 
-h1, h2 {
+h1 {
     text-align: center;
     font-size: 2rem;
     font-weight: 400;
@@ -115,24 +115,4 @@ nav::before {
     #navitems {
         display: flex !important;
     }
-}
-
-/*blog*/
-
-.entry {
-    background-color: #fcdcf9;
-    border-radius: 14px;
-    padding: 3rem 3rem 3rem 3rem;
-}
-
-.entry + .entry-title {
-    margin-top: 3rem;
-}
-
-.entry p {
-    margin: 0 0 1.1rem;
-}
-
-.entry p:last-child {
-    margin-bottom: 0;
 }

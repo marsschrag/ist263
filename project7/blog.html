@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .entry {
+            background-color: #fcdcf9;
+            border-radius: 14px;
+            padding: 3rem 3rem 3rem 3rem;
+        }
+
+        .entry + .entry-title {
+            margin-top: 3rem;
+        }
+
+        .entry p {
+            margin: 0 0 1.1rem;
+        }
+
+        .entry p:last-child {
+            margin-bottom: 0;
+        }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+    </style>
     <script>
         function showNav () {
             document.getElementById("navitems").style.display = "block";
