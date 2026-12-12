@@ -102,6 +102,10 @@ nav::before {
         margin-left: 0;
         max-width: none; 
     }
+    .entry {
+        margin: 0;
+        padding: 1.25rem 1rem;
+    }
 }
 @media only screen and (min-width: 800px) {
     #hamburger,
@@ -111,4 +115,24 @@ nav::before {
     #navitems {
         display: flex !important;
     }
+}
+
+/*blog*/
+
+.entry {
+    background-color: #fcdcf9;
+    border-radius: 14px;
+    padding: 3rem 3rem 3rem 3rem;
+}
+
+.entry + .entry-title {
+    margin-top: 3rem;
+}
+
+.entry p {
+    margin: 0 0 1.1rem;
+}
+
+.entry p:last-child {
+    margin-bottom: 0;
 }
